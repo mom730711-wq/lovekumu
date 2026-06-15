@@ -1,0 +1,134 @@
+function createDayCareFamilySatisfactionForm() {
+  const form = FormApp.create("日照中心家屬照顧服務滿意度表");
+
+  form.setDescription(
+    "親愛的家屬您好：\n\n" +
+      "感謝您撥冗填寫本表。本問卷旨在了解您對日照中心照顧服務、溝通聯繫、環境設備與行政服務的滿意度，作為中心持續改善服務品質之參考。\n\n" +
+      "本表可匿名填寫；若您願意讓中心進一步聯繫，請於最後留下聯絡方式。"
+  );
+
+  form.setCollectEmail(false);
+  form.setAllowResponseEdits(false);
+  form.setAcceptingResponses(true);
+  form.setConfirmationMessage("感謝您的填寫，您的回饋將作為本中心持續改善服務品質的重要參考。");
+
+  // 一、基本資料
+  form.addSectionHeaderItem().setTitle("一、基本資料");
+
+  form.addDateItem()
+    .setTitle("填寫日期")
+    .setRequired(false);
+
+  form.addMultipleChoiceItem()
+    .setTitle("您與服務使用者的關係")
+    .setChoiceValues(["配偶", "子女", "手足", "其他"])
+    .showOtherOption(true)
+    .setRequired(false);
+
+  form.addTextItem()
+    .setTitle("服務使用者姓名")
+    .setHelpText("如希望匿名，可不填寫。")
+    .setRequired(false);
+
+  form.addTextItem()
+    .setTitle("主要聯絡人")
+    .setHelpText("如希望匿名，可不填寫。")
+    .setRequired(false);
+
+  form.addMultipleChoiceItem()
+    .setTitle("使用日照中心期間")
+    .setChoiceValues(["未滿 3 個月", "3-6 個月", "6-12 個月", "1 年以上"])
+    .setRequired(false);
+
+  form.addMultipleChoiceItem()
+    .setTitle("每週使用天數")
+    .setChoiceValues(["1-2 天", "3-4 天", "5 天以上"])
+    .setRequired(false);
+
+  const scaleColumns = [
+    "5 非常滿意",
+    "4 滿意",
+    "3 普通",
+    "2 不滿意",
+    "1 非常不滿意",
+    "不適用"
+  ];
+
+  // 二、服務內容與照顧品質
+  form.addSectionHeaderItem().setTitle("二、服務內容與照顧品質");
+  form.addGridItem()
+    .setTitle("請依您的實際感受勾選")
+    .setRows([
+      "中心人員能尊重服務使用者的個別需求與生活習慣。",
+      "日常生活照顧、用餐協助、活動安排符合服務使用者需要。",
+      "中心能維持服務使用者的安全，並即時處理突發狀況。",
+      "活動課程安排多元，能促進身心功能與社交互動。",
+      "服務使用者在中心的整體適應與情緒狀況良好。"
+    ])
+    .setColumns(scaleColumns)
+    .setRequired(false);
+
+  // 三、溝通聯繫與專業態度
+  form.addSectionHeaderItem().setTitle("三、溝通聯繫與專業態度");
+  form.addGridItem()
+    .setTitle("請依您的實際感受勾選")
+    .setRows([
+      "工作人員態度親切、耐心，讓家屬感到安心。",
+      "中心能主動告知服務使用者在中心的狀況或重要事項。",
+      "家屬提出疑問或需求時，中心回應清楚且及時。",
+      "照顧計畫、活動、餐食或健康狀況等資訊說明充分。",
+      "中心能尊重家屬意見，並適度納入服務調整。"
+    ])
+    .setColumns(scaleColumns)
+    .setRequired(false);
+
+  // 四、環境設備與行政服務
+  form.addSectionHeaderItem().setTitle("四、環境設備與行政服務");
+  form.addGridItem()
+    .setTitle("請依您的實際感受勾選")
+    .setRows([
+      "中心環境整潔、舒適，動線與空間安排合宜。",
+      "設備、輔具與安全設施能支持服務使用者活動與照顧需求。",
+      "接送、請假、收費或行政流程清楚便利。",
+      "中心在感染管制、衛生清潔與健康防護方面讓人放心。",
+      "整體而言，您願意持續使用或推薦本中心服務。"
+    ])
+    .setColumns(scaleColumns)
+    .setRequired(false);
+
+  // 五、整體意見與建議
+  form.addSectionHeaderItem().setTitle("五、整體意見與建議");
+
+  form.addParagraphTextItem()
+    .setTitle("您認為目前最滿意的服務或安排是？")
+    .setRequired(false);
+
+  form.addParagraphTextItem()
+    .setTitle("您希望日照中心優先改善的事項是？")
+    .setRequired(false);
+
+  form.addParagraphTextItem()
+    .setTitle("其他建議、需求或想讓中心知道的事情")
+    .setRequired(false);
+
+  // 六、後續聯絡
+  form.addSectionHeaderItem().setTitle("六、後續聯絡");
+
+  form.addMultipleChoiceItem()
+    .setTitle("是否願意由中心進一步聯繫了解意見？")
+    .setChoiceValues(["願意", "不願意"])
+    .setRequired(false);
+
+  form.addTextItem()
+    .setTitle("聯絡電話")
+    .setHelpText("如願意後續聯絡，請填寫電話。")
+    .setRequired(false);
+
+  form.addTextItem()
+    .setTitle("方便聯絡時間")
+    .setHelpText("例如：平日下午 2-5 點。")
+    .setRequired(false);
+
+  Logger.log("表單編輯連結：" + form.getEditUrl());
+  Logger.log("填寫連結：" + form.getPublishedUrl());
+}
